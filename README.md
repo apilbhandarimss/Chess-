@@ -517,6 +517,45 @@ Run:
 ./build/ChessEngineOOP
 ```
 
+---
+
+## Arch Experience
+
+On newer versions of CMake, the bundled version of raylib may trigger a compatibility error because it uses an older `cmake_minimum_required()` version.
+
+If CMake reports:
+
+```text
+Compatibility with CMake < 3.5 has been removed from CMake.
+```
+
+CMake suggests using:
+
+```bash
+-DCMAKE_POLICY_VERSION_MINIMUM=3.5
+```
+
+So configure the project with:
+
+```bash
+cmake -S . -B build -DCMAKE_POLICY_VERSION_MINIMUM=3.5
+```
+
+Then build normally:
+
+```bash
+cmake --build build
+```
+
+Run:
+
+```bash
+./build/ChessEngineOOP
+```
+
+This worked successfully on Arch Linux with CMake 4.4.2.
+
+
 Ensure the **3d_wood** directory is copied beside the executable before running.
 
 ---
